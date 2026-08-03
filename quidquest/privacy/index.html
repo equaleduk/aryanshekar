@@ -1,631 +1,393 @@
-<!DOCTYPE html>
-<html lang="en-GB">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QuidQuest Privacy Policy | Aryan Shekar</title>
 <meta name="description" content="Privacy Policy for QuidQuest, an educational financial-literacy app for children and families.">
+<meta name="theme-color" content="#E4E6DF">
 <link rel="canonical" href="https://aryanshekar.com/quidquest/privacy/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E4E6DF'/%3E%3Cpath d='M14 48 27 15h10l13 33H38l-2-7H26l-2 7H14Zm15-16h5l-2-8-3 8Z' fill='%231D4F37'/%3E%3C/svg%3E">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400&family=Karla:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
 <style>
-:root {
-  --bg-deep: #060611;
-  --bg: #0a0b18;
-  --bg-card: #0f1024;
-  --bg-card-hover: #141530;
-  --text: #eaeaf0;
-  --text-secondary: #b0b0c0;
-  --text-muted: #77778d;
-  --accent: #7b6ff0;
-  --accent-light: #9d93f8;
-  --accent-glow: rgba(123, 111, 240, 0.15);
-  --cyan: #4ae8c4;
-  --cyan-glow: rgba(74, 232, 196, 0.12);
-  --border: rgba(255,255,255,0.08);
-  --border-hover: rgba(255,255,255,0.14);
-  --heading: 'Sora', sans-serif;
-  --body: 'Plus Jakarta Sans', sans-serif;
-  --mono: 'JetBrains Mono', monospace;
-  --radius: 20px;
-  --radius-sm: 12px;
-  --max-w: 980px;
+:root{
+  --paper:#E4E6DF;
+  --paper-hi:#F1F2EC;
+  --ink:#131A16;
+  --ink-2:#4C574F;
+  --baize:#1D4F37;
+  --baize-deep:#153A28;
+  --wax:#8E3B2A;
+  --rule:rgba(19,26,22,.15);
+
+  --display:"Bodoni Moda",Georgia,"Times New Roman",serif;
+  --body:"Karla","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+
+  --pad:clamp(1.15rem,4vw,3rem);
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-body {
-  min-height: 100vh;
-  background: var(--bg-deep);
-  color: var(--text);
-  font-family: var(--body);
-  font-size: 16px;
-  line-height: 1.72;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:clamp(1rem,.96rem + .18vw,1.0625rem);
+  line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
 
-::selection { background: var(--accent); color: #fff; }
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:500;line-height:1.12;letter-spacing:-.012em}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:inherit}
 
-.bg-glow {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  overflow: hidden;
+:focus-visible{outline:2px solid var(--wax);outline-offset:3px;border-radius:2px}
+
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:100;
+  background:var(--ink);color:var(--paper);
+  padding:.7rem 1.1rem;font:500 .8rem/1 var(--mono);
+}
+.skip:focus{left:.6rem;top:.6rem}
+
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding-inline:var(--pad)}
+.narrow{max-width:820px}
+
+/* chequer glyph + eyebrow */
+.eyebrow{
+  display:flex;align-items:center;gap:.6rem;
+  font:500 .7rem/1 var(--mono);
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink-2);
+}
+.glyph{
+  flex:none;width:12px;height:12px;
+  background:
+    linear-gradient(var(--baize),var(--baize)) 0 0/6px 6px no-repeat,
+    linear-gradient(var(--baize),var(--baize)) 6px 6px/6px 6px no-repeat;
+  border:1px solid var(--rule);
 }
 
-.bg-glow .orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(120px);
-  opacity: 0.34;
+/* masthead */
+.masthead{
+  position:sticky;top:0;z-index:50;
+  background:rgba(228,230,223,.9);
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule);
 }
-
-.orb-1 {
-  width: 680px;
-  height: 680px;
-  right: -180px;
-  top: -220px;
-  background: radial-gradient(circle, rgba(123,111,240,0.34), transparent 70%);
+.masthead .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px}
+.wordmark{
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-family:var(--display);font-size:1.28rem;font-weight:600;
+  letter-spacing:-.01em;text-decoration:none;
 }
+.wordmark .glyph{width:11px;height:11px;background-size:5.5px 5.5px;background-position:0 0,5.5px 5.5px}
 
-.orb-2 {
-  width: 520px;
-  height: 520px;
-  left: -190px;
-  top: 44%;
-  background: radial-gradient(circle, rgba(74,232,196,0.22), transparent 70%);
+.nav{display:flex;gap:1.6rem}
+.nav a{
+  font:500 .74rem/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;
+  text-decoration:none;color:var(--ink-2);padding:.4rem 0;
+  border-bottom:1px solid transparent;transition:color .18s,border-color .18s;
 }
+.nav a:hover{color:var(--ink);border-bottom-color:var(--baize)}
+.nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--baize)}
 
-.grid-lines {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.014) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.014) 1px, transparent 1px);
-  background-size: 80px 80px;
-  mask-image: radial-gradient(ellipse at 50% 28%, black 18%, transparent 72%);
+.menu-btn{
+  display:none;border:1px solid var(--rule);background:transparent;
+  font:500 .72rem/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink);padding:.55rem .8rem;cursor:pointer;border-radius:2px;
 }
-
-.page-wrap {
-  position: relative;
-  z-index: 2;
-}
-
-.skip-link {
-  position: fixed;
-  left: 18px;
-  top: -80px;
-  z-index: 300;
-  padding: 10px 16px;
-  border-radius: 10px;
-  background: var(--accent);
-  color: #fff;
-  text-decoration: none;
-  transition: top .2s ease;
-}
-
-.skip-link:focus { top: 18px; }
-
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  min-height: 76px;
-  padding: 16px 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  background: rgba(6, 6, 17, 0.78);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(24px) saturate(1.4);
-}
-
-.nav-logo {
-  font-family: var(--heading);
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: var(--text);
-  text-decoration: none;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-}
-
-.nav-logo .dot { color: var(--accent); }
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 28px;
-  list-style: none;
-}
-
-.nav-links a {
-  color: var(--text-muted);
-  text-decoration: none;
-  font-size: .76rem;
-  font-weight: 600;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-  transition: color .25s ease;
-}
-
-.nav-links a:hover,
-.nav-links a[aria-current="page"] {
-  color: var(--accent-light);
-}
-
-main {
-  width: min(var(--max-w), calc(100% - 40px));
-  margin: 0 auto;
-  padding: 100px 0 110px;
-}
-
-.hero {
-  padding-bottom: 46px;
-}
-
-.overline {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 22px;
-  color: var(--cyan);
-  font-family: var(--mono);
-  font-size: .7rem;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-}
-
-.overline::before {
-  content: '';
-  width: 32px;
-  height: 1px;
-  background: var(--cyan);
-}
-
-h1 {
-  max-width: 850px;
-  font-family: var(--heading);
-  font-size: clamp(2.5rem, 7vw, 5rem);
-  line-height: 1.06;
-  letter-spacing: -.045em;
-}
-
-.gradient-text {
-  background: linear-gradient(135deg, var(--accent-light), var(--cyan));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.lead {
-  max-width: 760px;
-  margin-top: 24px;
-  color: var(--text-secondary);
-  font-size: 1.05rem;
-}
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 28px;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 8px 14px;
-  border: 1px solid rgba(74,232,196,.14);
-  border-radius: 100px;
-  background: var(--cyan-glow);
-  color: var(--cyan);
-  font-family: var(--mono);
-  font-size: .68rem;
-  letter-spacing: .04em;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 30px;
-}
-
-.btn-primary,
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 12px 24px;
-  border-radius: 100px;
-  font-size: .86rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform .25s ease, border-color .25s ease, color .25s ease, box-shadow .25s ease;
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, var(--accent), #5a50d0);
-  color: #fff;
-  box-shadow: 0 4px 24px rgba(123,111,240,.3);
-}
-
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 34px rgba(123,111,240,.42);
-}
-
-.btn-ghost {
-  border: 1px solid var(--border);
-  color: var(--text-secondary);
-}
-
-.btn-ghost:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-  color: var(--accent-light);
-}
-
-.content-card {
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: rgba(15,16,36,.88);
-  box-shadow: 0 28px 90px rgba(0,0,0,.28);
-}
-
-.content-card section {
-  padding: 36px 40px;
-  border-bottom: 1px solid var(--border);
-}
-
-.content-card section:last-child { border-bottom: 0; }
-
-h2 {
-  margin-bottom: 12px;
-  font-family: var(--heading);
-  font-size: 1.35rem;
-  letter-spacing: -.02em;
-}
-
-h3 {
-  margin-top: 24px;
-  margin-bottom: 8px;
-  font-family: var(--heading);
-  font-size: 1.02rem;
-}
-
-p,
-li {
-  color: var(--text-secondary);
-}
-
-p + p { margin-top: 12px; }
-
-ul,
-ol {
-  margin-top: 12px;
-  padding-left: 22px;
-}
-
-li + li { margin-top: 7px; }
-
-strong { color: var(--text); }
-
-a { color: var(--accent-light); }
-a:hover { color: var(--cyan); }
-
-.notice {
-  margin-top: 18px;
-  padding: 16px 18px;
-  border: 1px solid rgba(74,232,196,.15);
-  border-left: 3px solid var(--cyan);
-  border-radius: var(--radius-sm);
-  background: var(--cyan-glow);
-  color: var(--text-secondary);
-}
-
-.help-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  margin-bottom: 20px;
-}
-
-.help-card {
-  padding: 28px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg-card);
-}
-
-.help-icon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 18px;
-  border: 1px solid rgba(123,111,240,.18);
-  border-radius: var(--radius-sm);
-  background: var(--accent-glow);
-  font-size: 1.25rem;
-}
-
-.help-card h2 {
-  font-size: 1.12rem;
-  margin-bottom: 8px;
-}
-
-footer {
-  width: min(var(--max-w), calc(100% - 40px));
-  margin: 0 auto;
-  padding: 44px 0 56px;
-  border-top: 1px solid var(--border);
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 30px;
-}
-
-.footer-brand {
-  font-family: var(--heading);
-  font-size: 1.12rem;
-  font-weight: 700;
-}
-
-.footer-brand .dot { color: var(--accent); }
-
-.footer-copy {
-  margin-top: 6px;
-  color: var(--text-muted);
-  font-size: .76rem;
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 22px;
-}
-
-.footer-links a {
-  color: var(--text-muted);
-  text-decoration: none;
-  font-size: .8rem;
-}
-
-.footer-links a:hover { color: var(--accent-light); }
-
-@media (max-width: 720px) {
-  nav {
-    padding: 14px 20px;
-    align-items: flex-start;
-    flex-direction: column;
+@media (max-width:820px){
+  .nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;gap:0;
+    background:var(--paper-hi);border-bottom:1px solid var(--rule);
+    padding:.4rem var(--pad) 1rem;
   }
-
-  .nav-links { gap: 14px 20px; }
-
-  main {
-    width: min(100% - 32px, var(--max-w));
-    padding: 70px 0 80px;
-  }
-
-  .content-card section { padding: 28px 24px; }
-  .help-grid { grid-template-columns: 1fr; }
-
-  footer {
-    width: min(100% - 32px, var(--max-w));
-  }
-
-  .footer-inner { flex-direction: column; }
+  .nav.open{display:flex}
+  .nav a{padding:.85rem 0;border-bottom:1px solid var(--rule)}
+  .menu-btn{display:block}
 }
 
-@media print {
-  .bg-glow,
-  .grid-lines,
-  nav,
-  footer,
-  .actions { display: none; }
+/* hero */
+.hero{padding:clamp(2.5rem,7vw,4.5rem) 0 clamp(1.5rem,4vw,2.25rem)}
+.hero h1{margin:1.3rem 0 0;font-size:clamp(2.2rem,5.8vw,3.6rem);letter-spacing:-.025em;line-height:1.06}
+.hero h1 em{font-style:italic;color:var(--baize)}
+.lede{margin-top:1.25rem;max-width:54ch;color:var(--ink-2);font-size:1.05rem}
 
-  body { background: #fff; color: #111; }
-  main { width: 100%; padding: 0; }
-  .content-card { border: 0; box-shadow: none; background: #fff; }
-  .content-card section { border-color: #ddd; }
-  p, li { color: #222; }
-  h1, h2, h3, strong { color: #111; }
+/* meta badges */
+.badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+.badge{
+  font:500 .6rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--paper-hi);background:var(--baize);
+  padding:.42rem .55rem;border-radius:2px;
 }
+.badge.alt{background:transparent;color:var(--ink-2);border:1px solid var(--rule)}
+
+/* buttons */
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font:500 .74rem/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;
+  text-decoration:none;padding:.85rem 1.25rem;border-radius:2px;
+  border:1px solid var(--ink);transition:transform .18s,background .18s,color .18s,border-color .18s;
+}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost:hover{border-color:var(--ink)}
+
+/* prose panel */
+.sec{padding-block:clamp(1.5rem,4vw,2.25rem)}
+.panel{
+  background:var(--paper-hi);border:1px solid var(--rule);border-radius:3px;
+  padding:clamp(1.4rem,4vw,2.6rem);
+}
+.prose > section + section{margin-top:clamp(2rem,4vw,2.75rem);padding-top:clamp(2rem,4vw,2.75rem);border-top:1px solid var(--rule)}
+.prose h2{font-size:clamp(1.4rem,3vw,1.9rem)}
+.prose h3{
+  font-family:var(--body);font-weight:600;font-size:1.02rem;
+  letter-spacing:0;line-height:1.4;color:var(--ink);margin-top:1.75rem;
+}
+.prose p{margin-top:.85rem;color:var(--ink-2)}
+.prose h2 + p,.prose h3 + p{margin-top:.7rem}
+.prose ul,.prose ol{margin-top:.95rem}
+.prose li{position:relative;padding-left:1.6rem;margin-top:.5rem;color:var(--ink-2)}
+.prose ul li::before{
+  content:"";position:absolute;left:.3rem;top:.66em;
+  width:6px;height:6px;background:var(--baize);
+}
+.prose ol{counter-reset:step}
+.prose ol li{counter-increment:step}
+.prose ol li::before{
+  content:counter(step);position:absolute;left:0;top:.16em;
+  font:500 .72rem/1.5 var(--mono);color:var(--baize);
+}
+.prose strong{font-weight:600;color:var(--ink)}
+.prose a{color:var(--baize);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+.prose a:hover{color:var(--ink)}
+
+.notice{
+  margin-top:1.3rem;padding:1rem 1.15rem;
+  background:color-mix(in srgb,var(--baize) 7%,transparent);
+  border-left:2px solid var(--wax);border-radius:0 2px 2px 0;
+  font-size:.95rem;color:var(--ink);
+}
+.prose .actions{margin-top:1.6rem}
+
+/* footer */
+.foot{border-top:1px solid var(--rule);background:var(--paper-hi);margin-top:clamp(2.5rem,6vw,4rem)}
+.foot .wrap{padding-block:clamp(2.5rem,6vw,3.75rem) 1.75rem}
+.foot-grid{
+  display:grid;gap:clamp(1.75rem,4vw,2.5rem);
+  grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));
+  align-items:start;
+}
+@media (max-width:820px){
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-brand{grid-column:1/-1}
+}
+@media (max-width:420px){.foot-grid{grid-template-columns:1fr}}
+.foot-brand .wordmark{font-size:1.45rem}
+.foot-brand p{margin-top:.7rem;max-width:32ch;color:var(--ink-2);font-size:.94rem;line-height:1.55}
+.foot-col h3{
+  font:500 .68rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--baize);margin-bottom:.9rem;
+}
+.foot-col li + li{margin-top:.55rem}
+.foot-col a{
+  font-size:.94rem;color:var(--ink-2);text-decoration:none;
+  border-bottom:1px solid transparent;transition:color .18s,border-color .18s;
+}
+.foot-col a:hover{color:var(--ink);border-bottom-color:var(--baize)}
+.foot-base{
+  display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;
+  align-items:center;justify-content:space-between;
+  margin-top:clamp(2.25rem,5vw,3rem);
+  padding-top:1.25rem;border-top:1px solid var(--rule);
+}
+.foot-base span,.foot-base a{
+  font:400 .72rem/1 var(--mono);letter-spacing:.08em;
+  color:var(--ink-2);text-decoration:none;
+}
+.foot-base a:hover{color:var(--ink)}
+
+@media (prefers-reduced-motion:reduce){.btn:hover{transform:none}}
 </style>
 </head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="bg-glow" aria-hidden="true">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-</div>
-<div class="grid-lines" aria-hidden="true"></div>
+<header class="masthead">
+  <div class="wrap bar">
+    <a class="wordmark" href="/"><span class="glyph" aria-hidden="true"></span>Aryan</a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="/">Home</a>
+      <a href="/quidquest/support/">Support</a>
+      <a href="/quidquest/privacy/" aria-current="page">Privacy</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
 
-<div class="page-wrap">
-  <nav aria-label="Primary navigation">
-    <a href="/" class="nav-logo">Aryan<span class="dot">.</span></a>
-    <ul class="nav-links">
-      <li><a href="/">Home</a></li>
-      <li><a href="/quidquest/support/">Support</a></li>
-      <li><a href="/quidquest/privacy/" aria-current="page">Privacy</a></li>
-    </ul>
-  </nav>
+<main id="main">
 
-  <main id="main">
-    <header class="hero">
-      <div class="overline">QuidQuest · Privacy</div>
-      <h1>A safe place to <span class="gradient-text">learn about money</span></h1>
-      <p class="lead">This policy explains what information the app uses, where it is stored and how children’s privacy is protected.</p>
-    </header>
-
-    
-<div class="meta" aria-label="Policy information">
-  <span class="badge">Last updated · 21 July 2026</span>
-  <span class="badge">QuidQuest · iOS</span>
-</div>
-
-<article class="content-card" style="margin-top:28px;">
-  <section>
-    <h2>1. About this policy</h2>
-    <p>
-      This Privacy Policy explains how QuidQuest handles information when children,
-      parents or guardians use the app. QuidQuest is an educational financial-literacy
-      app provided by EqualEd.
-    </p>
-  </section>
-
-  <section>
-    <h2>2. Information used within the app</h2>
-    <p>The app may allow a parent or child to create or enter:</p>
-    <ul>
-      <li>A child profile name or nickname</li>
-      <li>A four-digit parental PIN</li>
-      <li>Learning progress, completed lessons, stars, badges and streaks</li>
-      <li>Quiz answers, quiz results and game progress</li>
-      <li>Simulated savings goals</li>
-      <li>Simulated virtual-investment activity</li>
-    </ul>
-    <div class="notice">
-      Parents and guardians should use a nickname rather than a child’s full legal name.
-      Do not enter sensitive personal or financial information into the app.
+  <section class="hero wrap narrow">
+    <p class="eyebrow"><span class="glyph" aria-hidden="true"></span>QuidQuest · Privacy</p>
+    <h1>A safe place to <em>learn about money</em></h1>
+    <p class="lede">This policy explains what information the app uses, where it is stored and how children’s privacy is protected.</p>
+    <div class="badges" aria-label="Policy information">
+      <span class="badge">Last updated · 21 July 2026</span>
+      <span class="badge alt">QuidQuest · iOS</span>
     </div>
   </section>
 
-  <section>
-    <h2>3. Data collection and storage</h2>
-    <p>
-      QuidQuest does not require users to create an online account. In the current
-      version of the app, the child profile name, parental PIN and learning activity are
-      stored locally on the user’s device and are not transmitted to EqualEd.
-    </p>
-    <p>
-      EqualEd does not use the information entered into the app to identify or contact a child.
-    </p>
+  <section class="sec wrap narrow">
+    <article class="panel prose">
+      <section>
+        <h2>1. About this policy</h2>
+        <p>This Privacy Policy explains how QuidQuest handles information when children, parents or guardians use the app. QuidQuest is an educational financial-literacy app provided by EqualEd.</p>
+      </section>
+
+      <section>
+        <h2>2. Information used within the app</h2>
+        <p>The app may allow a parent or child to create or enter:</p>
+        <ul>
+          <li>A child profile name or nickname</li>
+          <li>A four-digit parental PIN</li>
+          <li>Learning progress, completed lessons, stars, badges and streaks</li>
+          <li>Quiz answers, quiz results and game progress</li>
+          <li>Simulated savings goals</li>
+          <li>Simulated virtual-investment activity</li>
+        </ul>
+        <div class="notice">
+          Parents and guardians should use a nickname rather than a child’s full legal name. Do not enter sensitive personal or financial information into the app.
+        </div>
+      </section>
+
+      <section>
+        <h2>3. Data collection and storage</h2>
+        <p>QuidQuest does not require users to create an online account. In the current version of the app, the child profile name, parental PIN and learning activity are stored locally on the user’s device and are not transmitted to EqualEd.</p>
+        <p>EqualEd does not use the information entered into the app to identify or contact a child.</p>
+      </section>
+
+      <section>
+        <h2>4. Children’s privacy</h2>
+        <p>QuidQuest is designed for children and families. The app does not ask children to provide an email address, postal address, telephone number, precise location, photograph or other direct contact information.</p>
+        <p>The app does not include public profiles, social networking, direct messaging, behavioural advertising or targeted advertising.</p>
+      </section>
+
+      <section>
+        <h2>5. Parental PIN</h2>
+        <p>The four-digit parental PIN is created by a parent or guardian on the device. It is used to protect parent-controlled areas of the app. It is not an online account password and is not sent to EqualEd.</p>
+      </section>
+
+      <section>
+        <h2>6. Simulated financial activity</h2>
+        <p>Savings, investing and portfolio features use simulated money only. QuidQuest does not provide banking, payment, brokerage, investment-advisory or real-money trading services.</p>
+      </section>
+
+      <section>
+        <h2>7. Advertising and sharing</h2>
+        <p>QuidQuest contains no third-party advertising. EqualEd does not sell or rent children’s personal information and does not share information entered into the app with advertisers or data brokers.</p>
+      </section>
+
+      <section>
+        <h2>8. Data deletion</h2>
+        <p>Users can remove locally stored information by using any reset or deletion feature available in the app. Deleting the app from the device will also remove locally stored app data, subject to the device operating system and any device backups controlled by the user.</p>
+      </section>
+
+      <section>
+        <h2>9. Security</h2>
+        <p>We use reasonable design and technical measures appropriate to an educational app. No device or storage system can be guaranteed to be completely secure. Parents and guardians should therefore avoid entering sensitive information.</p>
+      </section>
+
+      <section>
+        <h2>10. External services and links</h2>
+        <p>Distribution of the app through Apple’s App Store is subject to Apple’s own privacy practices. If the app or this website links to an external service, that service may have its own privacy policy and terms.</p>
+      </section>
+
+      <section>
+        <h2>11. Changes to this policy</h2>
+        <p>We may update this policy when the app changes or when legal requirements change. The latest version will be published on this page with a revised “Last updated” date.</p>
+      </section>
+
+      <section>
+        <h2>12. Contact us</h2>
+        <p>For privacy questions or requests concerning QuidQuest, email <a href="mailto:aryanshekar2012@gmail.com?subject=QuidQuest%20Privacy">aryanshekar2012@gmail.com</a>.</p>
+        <div class="actions">
+          <a class="btn solid" href="mailto:aryanshekar2012@gmail.com?subject=QuidQuest%20Privacy">Email privacy support →</a>
+          <a class="btn ghost" href="/quidquest/support/">Open support page</a>
+        </div>
+      </section>
+    </article>
   </section>
 
-  <section>
-    <h2>4. Children’s privacy</h2>
-    <p>
-      QuidQuest is designed for children and families. The app does not ask children
-      to provide an email address, postal address, telephone number, precise location,
-      photograph or other direct contact information.
-    </p>
-    <p>
-      The app does not include public profiles, social networking, direct messaging,
-      behavioural advertising or targeted advertising.
-    </p>
-  </section>
+</main>
 
-  <section>
-    <h2>5. Parental PIN</h2>
-    <p>
-      The four-digit parental PIN is created by a parent or guardian on the device. It is
-      used to protect parent-controlled areas of the app. It is not an online account
-      password and is not sent to EqualEd.
-    </p>
-  </section>
-
-  <section>
-    <h2>6. Simulated financial activity</h2>
-    <p>
-      Savings, investing and portfolio features use simulated money only. QuidQuest
-      does not provide banking, payment, brokerage, investment-advisory or real-money
-      trading services.
-    </p>
-  </section>
-
-  <section>
-    <h2>7. Advertising and sharing</h2>
-    <p>
-      QuidQuest contains no third-party advertising. EqualEd does not sell or rent
-      children’s personal information and does not share information entered into the app
-      with advertisers or data brokers.
-    </p>
-  </section>
-
-  <section>
-    <h2>8. Data deletion</h2>
-    <p>
-      Users can remove locally stored information by using any reset or deletion feature
-      available in the app. Deleting the app from the device will also remove locally stored
-      app data, subject to the device operating system and any device backups controlled by
-      the user.
-    </p>
-  </section>
-
-  <section>
-    <h2>9. Security</h2>
-    <p>
-      We use reasonable design and technical measures appropriate to an educational app.
-      No device or storage system can be guaranteed to be completely secure. Parents and
-      guardians should therefore avoid entering sensitive information.
-    </p>
-  </section>
-
-  <section>
-    <h2>10. External services and links</h2>
-    <p>
-      Distribution of the app through Apple’s App Store is subject to Apple’s own privacy
-      practices. If the app or this website links to an external service, that service may
-      have its own privacy policy and terms.
-    </p>
-  </section>
-
-  <section>
-    <h2>11. Changes to this policy</h2>
-    <p>
-      We may update this policy when the app changes or when legal requirements change.
-      The latest version will be published on this page with a revised “Last updated” date.
-    </p>
-  </section>
-
-  <section>
-    <h2>12. Contact us</h2>
-    <p>
-      For privacy questions or requests concerning QuidQuest, email
-      <a href="mailto:aryanshekar2012@gmail.com?subject=Money%20Quest%20Kids%20Privacy">
-        aryanshekar2012@gmail.com
-      </a>.
-    </p>
-    <div class="actions">
-      <a class="btn-primary" href="mailto:aryanshekar2012@gmail.com?subject=Money%20Quest%20Kids%20Privacy">Email privacy support &#8594;</a>
-      <a class="btn-ghost" href="/quidquest/support/">Open support page</a>
-    </div>
-  </section>
-</article>
-
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-      <div>
-        <div class="footer-brand">Aryan<span class="dot">.</span></div>
-        <div class="footer-copy">&copy; 2026 Aryan. QuidQuest is for educational use only.</div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="wordmark" href="/"><span class="glyph" aria-hidden="true"></span>Aryan</a>
+        <p>Chancellor of the Exchequer in the Children's Parliament, and builder of AI tools for learning.</p>
       </div>
-      <div class="footer-links">
-        <a href="/">Home</a>
-        <a href="/quidquest/support/">Support</a>
-        <a href="/quidquest/privacy/">Privacy</a>
-      </div>
+
+      <nav class="foot-col" aria-label="QuidQuest">
+        <h3>QuidQuest</h3>
+        <ul>
+          <li><a href="/quidquest/support/">Support</a></li>
+          <li><a href="/quidquest/privacy/">Privacy policy</a></li>
+        </ul>
+      </nav>
+
+      <nav class="foot-col" aria-label="This site">
+        <h3>This site</h3>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/#exchequer">Exchequer</a></li>
+          <li><a href="/#built">Built</a></li>
+          <li><a href="/#games">Games</a></li>
+        </ul>
+      </nav>
     </div>
-  </footer>
-</div>
+
+    <div class="foot-base">
+      <span>© 2026 Aryan. QuidQuest is for educational use only.</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('nav');
+  btn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Close' : 'Menu';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded','false');
+      btn.textContent = 'Menu';
+    }
+  });
+})();
+</script>
 </body>
 </html>
