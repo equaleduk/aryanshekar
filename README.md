@@ -1,6 +1,6 @@
 # AryanShekar.com — Render-ready static site
 
-This package contains the existing AryanShekar.com homepage plus complete Money Quest Kids
+This package contains the existing AryanShekar.com homepage plus complete QuidQuest
 Privacy Policy and Support pages, styled to match the homepage.
 
 ## File structure
@@ -9,7 +9,7 @@ Privacy Policy and Support pages, styled to match the homepage.
 index.html
 404.html
 render.yaml
-moneyquest/
+quidquest/
   privacy/
     index.html
   support/
@@ -19,8 +19,8 @@ moneyquest/
 ## Public URLs after deployment
 
 - Homepage: `https://aryanshekar.com/`
-- Privacy Policy: `https://aryanshekar.com/moneyquest/privacy/`
-- Support: `https://aryanshekar.com/moneyquest/support/`
+- Privacy Policy: `https://aryanshekar.com/quidquest/privacy/`
+- Support: `https://aryanshekar.com/quidquest/support/`
 
 ## App Store Connect
 
@@ -28,10 +28,10 @@ Use:
 
 ```text
 Privacy Policy URL:
-https://aryanshekar.com/moneyquest/privacy/
+https://aryanshekar.com/quidquest/privacy/
 
 Support URL:
-https://aryanshekar.com/moneyquest/support/
+https://aryanshekar.com/quidquest/support/
 ```
 
 ## Deploy on Render — existing Static Site

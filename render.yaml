@@ -8,10 +8,10 @@ services:
     routes:
       - type: redirect
         source: /privacy
-        destination: /moneyquest/privacy/
+        destination: /quidquest/privacy/
       - type: redirect
         source: /support
-        destination: /moneyquest/support/
+        destination: /quidquest/support/
     headers:
       - path: /*
         name: X-Content-Type-Options
